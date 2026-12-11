@@ -1,0 +1,57 @@
+# PDBbind licence: raw PDBbind data and any data derived from it may not be
+# redistributed. Users must obtain their own PDBbind copy (see README).
+scrape/inputs/INDEX_general_PL*
+peptide_entries.tsv
+filtered_systems.tsv
+summary.tsv
+summary_merged.tsv
+pool_quality.tsv
+pool_redundancy.tsv
+*.fasta
+pepxpro_benchmark/*/sequences/
+
+# Large generated datasets
+pdb_cache/
+**/fixed_cif/
+**/cif/
+**/pdb/
+
+# Logs
+*.log
+**/logs/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+
+# macOS
+.DS_Store
+
+# Generated samples
+**/samples/
+sample.tsv
+
+#Claude
+.claude/
+
+# Reports (local only)
+reports/
+
+# Outputs
+outputs/
+**/outputs/
+
+# Dataset externo
+doi_10_5061_dryad_wstqjq2wk__v20250617/
+
+# Curation example figures (local only; contain PDBbind-derived structures)
+curation_examples/
+
+# Outputs of analysis/revision/ — contain PDB identifiers with derived values
+analysis/revision/*.tsv
+analysis/revision/*.txt
+analysis/revision/*.png
+analysis/revision/*.pdf
+analysis/revision/__pycache__/
