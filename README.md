@@ -149,7 +149,7 @@ jupyter notebook tutorial/tutorial.ipynb
 | `scrape/` | Download, filter, and prepare CIFs from PDBbind and external sources |
 | `genSample/` | Generate, analyze, and visualize curated dataset subsets |
 | `pepxpro_benchmark/` | Scripts to regenerate the versioned diverse benchmark releases (`v1/`, `v2/`, …); release data is generated locally, not distributed |
-| `analysis/revision/` | One-off audits of a generated release (clashes, reconstructed residues, disulfides, assembly integrity, threshold sensitivity, shared motifs, PRODIGY evaluation) |
+| `analysis/manuscript/` | Audits behind the manuscript and its Supporting Information (clashes, reconstructed residues, disulfides, assembly integrity, threshold sensitivity, shared motifs, PRODIGY evaluation) |
 | `tutorial/` | Interactive pipeline walkthrough notebook |
 | `manual/` | User manual (`pepxpro_manual.txt`) |
 
@@ -224,6 +224,21 @@ pepxpro benchmark make --profile GC2                           # frozen v1 relea
 ```
 
 **Show every default parameter**: `pepxpro config --print`
+
+---
+
+## Reproducing manuscript analyses
+
+The analyses reported in the manuscript and its Supporting Information — structure-quality
+audits, disulfide validation, binding-pocket integrity, benchmark composition, and the
+downstream PRODIGY evaluation — are in [`analysis/manuscript/`](analysis/manuscript/).
+They read the outputs of a completed pipeline run and summarize it; none of them re-runs
+the pipeline or modifies its outputs. Most are independent of one another, but the PRODIGY
+scripts must be run in order.
+
+See [`analysis/manuscript/README.md`](analysis/manuscript/README.md) for the required
+inputs, the extra dependencies, the run order, the expected outputs, and which part of the
+paper each analysis supports.
 
 ---
 

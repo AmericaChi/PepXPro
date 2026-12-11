@@ -1,7 +1,7 @@
-# Revision analyses
+# Manuscript analyses
 
-Scripts that produce the additional analyses reported in the PepXPro manuscript revision.
-They are kept separate from the pipeline (`scrape/`, `genSample/`, `pepxpro_benchmark/`)
+Scripts that produce the analyses reported in the PepXPro manuscript and its Supporting
+Information. They are kept separate from the pipeline (`scrape/`, `genSample/`, `pepxpro_benchmark/`)
 because they are one-off audits of an existing release rather than part of dataset
 generation: none of them re-runs the pipeline or modifies its outputs.
 
@@ -19,10 +19,13 @@ The scrape step needs a PDBbind index file (`INDEX_general_PL.2020R1.lst`), whic
 distributed with this repository. Download it from https://www.pdbbind-plus.org.cn after
 registering, and place it in `scrape/inputs/`. See the main README for details.
 
-Every script resolves the repository root from its own location, so run them from anywhere:
+Every script resolves the repository root from its own location, so run them from anywhere.
+Most are independent of one another; the exception is the PRODIGY chain, which must be run
+in the order given below.
+
 
 ```bash
-python analysis/revision/clash_audit.py
+python analysis/manuscript/clash_audit.py
 ```
 
 Each writes its results next to itself as `.txt` (summary) and, where applicable, `.tsv`
@@ -81,7 +84,7 @@ as CSV with one identifier per line.
 `tolerance_interval.py` takes two arguments — the optimizer module and its stored results:
 
 ```bash
-python analysis/revision/tolerance_interval.py \
+python analysis/manuscript/tolerance_interval.py \
     pepxpro_benchmark/scripts/01_optimize_benchmark.py \
     pepxpro_benchmark/optimization/results.tsv
 ```
@@ -100,6 +103,24 @@ Run in this order:
 
 Steps 2–5 all read `prodigy_900.tsv`, so step 1 must finish first. The methodology is
 described in S1 Text of the manuscript.
+
+## Where each analysis appears
+
+| Part of the paper | Script |
+|---|---|
+| Results — curated pool composition (affinity types, temperature, cyclic peptides, reconstructed residues, NMR entries) | `quick_stats.py` |
+| Results — disulfide connectivity validated against the deposited annotations | `disulfide_audit.py` |
+| Results — disulfides preserved through export, protonation and AMBER14 templating | `disulfide_export_check.py`, `amber14_param_check.py` |
+| Results — reconstructed residues lying at the interface | `interface_reconstructed.py` |
+| Results — maximum pairwise peptide identity and receptor TM-score in Benchmark v1 | `v1_pairwise.py` |
+| Discussion — residual steric clashes, and the deposited-atom baseline | `clash_audit.py`, `clash_audit_control.py` |
+| Discussion — binding-pocket integrity across all biological assemblies | `pocket_truncation.py` |
+| Table 2 — PDB overlap with published benchmarks | `benchmark_overlap.py` |
+| S1 Text, S6 Fig — downstream evaluation with PRODIGY | `run_prodigy.py`, `compare_sets.py`, `ks_control.py`, `review_checks.py`, `make_supp_figure.py` |
+| S2 Text — sensitivity of benchmark selection | `tolerance_interval.py` |
+| S3 Text — receptor functional classification | `receptor_annotations.py` |
+| S4 Table — entry attrition through the curation filters | `attrition_table.py` |
+| S5 Table — peptide pairs sharing an identical segment | `motif_audit.py` |
 
 ## Reproducibility
 

@@ -49,9 +49,9 @@ doi_10_5061_dryad_wstqjq2wk__v20250617/
 # Curation example figures (local only; contain PDBbind-derived structures)
 curation_examples/
 
-# Outputs of analysis/revision/ — contain PDB identifiers with derived values
-analysis/revision/*.tsv
-analysis/revision/*.txt
-analysis/revision/*.png
-analysis/revision/*.pdf
-analysis/revision/__pycache__/
+# Outputs of analysis/manuscript/ — contain PDB identifiers with derived values
+analysis/manuscript/*.tsv
+analysis/manuscript/*.txt
+analysis/manuscript/*.png
+analysis/manuscript/*.pdf
+analysis/manuscript/__pycache__/
